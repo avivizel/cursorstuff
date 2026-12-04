@@ -428,6 +428,30 @@ h1 {
 }
 .callout p:last-child { margin-bottom: 0; }
 
+.recap {
+  margin: 1.7rem 0 0;
+  padding: 0.95rem 1.15rem;
+  background: var(--ink);
+  color: #f3eee3;
+  border-radius: 16px;
+  max-width: 44rem;
+}
+.recap .label {
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.03em;
+}
+.recap p { margin: 0; color: #f3eee3; }
+
+.bridge {
+  max-width: 44rem;
+  margin: 0 0 1.2rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
