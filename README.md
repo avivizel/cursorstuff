@@ -17,12 +17,19 @@
 9. **מילון מונחים** — עם חיפוש
 10. **חידון** — שישה שאלות רב־ברירה ומשוב מיידי (רק JavaScript בדפדפן)
 
-## באוויר
+## GitHub
 
-- אתר: [https://avivizel.github.io/cursorstuff/](https://avivizel.github.io/cursorstuff/)
-- קוד: [https://github.com/avivizel/cursorstuff](https://github.com/avivizel/cursorstuff)
+הקוד נמצא בריפו הציבורי [avivizel/cursorstuff](https://github.com/avivizel/cursorstuff) (ריפו ריק שהיה כבר בחשבון).
 
-GitHub Pages עולה מ־`main` דרך Actions. אם שיניתם את שם הריפו ב־GitHub, עדכנו גם את שתי הכתובות האלה.
+**הפעלת האתר ב־GitHub Pages** (פעם אחת, כדקה):
+
+1. פתחו [Settings → Pages](https://github.com/avivizel/cursorstuff/settings/pages)
+2. תחת **Build and deployment** → **Source** בחרו **Deploy from a branch**
+3. **Branch:** `main`, **Folder:** `/ (root)` → **Save**
+
+אחרי שהבנייה מסתיימת האתר יהיה ב־[https://avivizel.github.io/cursorstuff/](https://avivizel.github.io/cursorstuff/).
+
+אם תרצו שם ברור יותר, שנו את שם הריפו ב־GitHub (למשל `pqc-kita-yod`). כתובת Pages תתעדכן בהתאם.
 
 ## איך לראות במחשב שלכם
 
