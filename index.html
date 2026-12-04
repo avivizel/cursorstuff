@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="מדריך עברי פשוט להצפנה פוסט־קוונטית (PQC) לתלמידי כיתה י׳: מה זה מנעול דיגיטלי, למה מחשב קוונטי מאיים עליו, ואילו תקנים חדשים כבר קיימים.">
+  <title>המנעול הבא · PQC לכיתה י׳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2230'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34'%3E🔐%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">דלגו לתוכן</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">🔐</span>
+        <span class="brand-text">המנעול הבא<small>PQC לכיתה י׳</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="פתיחת תפריט">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="#encryption">הצפנה היום</a></li>
+          <li><a href="#quantum">מחשב קוונטי</a></li>
+          <li><a href="#threat">האיום</a></li>
+          <li><a href="#pqc">המנעולים החדשים</a></li>
+          <li><a href="#world">מי עושה מה</a></li>
+          <li><a href="#news">חדשות</a></li>
+          <li><a href="#glossary">מילון</a></li>
+          <li><a href="#quiz">חידון</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">מדריך חינם · לגיל 15–16 · בעברית פשוטה</p>
+          <h1>יש מחשב שעוד לא נולד, והוא כבר מאיים על המנעולים של האינטרנט.</h1>
+          <p class="lede">
+            בכל פעם שאתם נכנסים לבנק, שולחים הודעה, או רואים מנעול קטן בדפדפן — מישהו נועל את המידע במתמטיקה.
+            <span class="mark">מחשב קוונטי גדול עלול לפתוח את המנעולים הישנים.</span>
+            החדשות הטובות: כבר יש מנעולים חדשים, והם רצים על הטלפון הרגיל שלכם.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#encryption">התחילו מההתחלה</a>
+            <a class="btn btn-ghost" href="#quiz">קפצו לחידון</a>
+          </div>
+        </div>
+        <div class="lock-card" aria-hidden="false">
+          <div class="lock-scene">
+            <div class="lock-box old">
+              <div class="lock-emoji">🔓</div>
+              <h3>המנעול הישן</h3>
+              <p><span class="ltr">RSA</span> ועקומים אליפטיים. מצוינים מול מחשב רגיל.</p>
+              <p class="crack">שור עלול לפתוח</p>
+            </div>
+            <div class="lock-box new">
+              <div class="lock-emoji">🔒</div>
+              <h3>המנעול החדש</h3>
+              <p class="ltr nowrap">ML-KEM, ML-DSA, SLH-DSA</p>
+              <p>תוכנה רגילה, חידה אחרת.</p>
+              <p class="safe">נבנו בשביל זה</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="ideas" aria-label="ארבע נקודות בדקה">
+        <article class="idea">
+          <div class="n">01</div>
+          <h3>האינטרנט רץ על חידות</h3>
+          <p><span class="ltr">RSA</span> ועקומים אליפטיים שומרים על המידע כי למחשב רגיל קשה מאוד להפוך את החידה אחורה.</p>
+        </article>
+        <article class="idea">
+          <div class="n">02</div>
+          <h3>מחשב קוונטי פותר אותן</h3>
+          <p>מחשב קוונטי גדול שמריץ את האלגוריתם של שור ישבור את שני סוגי המנעולים האלה לגמרי.</p>
+        </article>
+        <article class="idea">
+          <div class="n">03</div>
+          <h3>כבר יש תחליפים</h3>
+          <p>מאז 2024 יש תקנים אמריקאיים: <span class="ltr nowrap">ML-KEM, ML-DSA</span> ו־<span class="ltr nowrap">SLH-DSA</span>. עד כמה שידוע, אין להם קיצור קוונטי.</p>
+        </article>
+        <article class="idea">
+          <div class="n">04</div>
+          <h3>מחליפים עכשיו, ונשארים גמישים</h3>
+          <p>מחקר חדש מוצא סדקים מהר יותר, גם בעזרת בינה מלאכותית. לא להיכנס לפאניקה — וגם לא לחכות.</p>
+        </article>
+      </div>
+    </div>
+
+    <section class="part" id="encryption">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">01 · הצפנה היום</p>
+          <h2>מנעולים, מפתחות וחידה חד־כיוונית</h2>
+          <p class="sub">לפני קוונטים: מה בכלל קורה מאחורי המנעול הקטן בדפדפן.</p>
+        </div>
+
+        <div class="prose">
+          <p>דמיינו פתק שמועבר בכיתה. כולם יכולים לראות את הנייר. בלי הצפנה, כולם גם קוראים מה כתוב. עם הצפנה, מי שאין לו מפתח רואה ג׳יבריש. מי שיש לו מפתח קורא: «ניפגש אחרי השיעור».</p>
+          <p>הצפנה (encryption) עושה בערך שלושה תפקידים בבת אחת, כל כמה שניות, בלי שתשימו לב:</p>
+        </div>
+
+        <div class="jobs">
+          <article class="card">
+            <span class="chip teal">תפקיד 1</span>
+            <h3>לשמור בסוד</h3>
+            <p>רק האדם הנכון קורא. כולם האחרים רואים ג׳יבריש. זה נקרא <strong>הצפנה</strong>.</p>
+          </article>
+          <article class="card">
+            <span class="chip gold">תפקיד 2</span>
+            <h3>להוכיח מי שלח</h3>
+            <p>אתם יודעים שהעדכון באמת הגיע מחברת התוכנה, ולא ממישהו שמתחזה. זה נקרא <strong>חתימה דיגיטלית</strong>.</p>
+          </article>
+          <article class="card">
+            <span class="chip coral">תפקיד 3</span>
+            <h3>לגלות שינוי</h3>
+            <p>אם פסיק אחד השתנה בדרך — תדעו. אי אפשר לערוך בשקט. זה נעשה עם <strong>גיבוב</strong> (hash) ועם קודי אימות.</p>
+          </article>
+        </div>
+
+        <div class="prose">
+          <h3>שני סוגי מנעולים</h3>
+          <p>יש שתי משפחות גדולות. ההבדל ביניהן הוא בדיוק הסיבה שמחשבים קוונטיים חשובים כאן.</p>
+        </div>
+
+        <div class="two">
+          <article class="card">
+            <span class="chip">סימטרי · כמו AES</span>
+            <h3>אותו מפתח נועל ופותח</h3>
+            <p>זה תיבת מנעול משותפת. מהיר וחזק מאוד. הבעיה: צריך ששני הצדדים כבר יחזיקו באותו מפתח. איך שולחים מפתח באינטרנט בלי שמישהו יעתיק אותו?</p>
+          </article>
+          <article class="card">
+            <span class="chip teal">אסימטרי · מפתח ציבורי</span>
+            <h3>זוג: מפתח לכולם, ומפתח רק לכם</h3>
+            <p><strong>הצפנה אסימטרית</strong>, שנקראת גם הצפנת מפתח ציבורי (כמו RSA ועקומים אליפטיים), פותרת את זה. מפרסמים מפתח אחד לעולם. את המפתח השני אף פעם לא משתפים.</p>
+          </article>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> תרשים · תיבת דואר עם חריץ</div>
+          <div class="figure-body">
+            <div class="locks-visual two" style="margin:0">
+              <div class="mailbox">
+                <div class="lock-emoji">📬</div>
+                <strong>מפתח ציבורי</strong>
+                <p>כל מי שעובר יכול להכניס מכתב לחריץ. אי אפשר לשלוף אותו משם.</p>
+              </div>
+              <div class="mailbox">
+                <div class="lock-emoji">🔑</div>
+                <strong>מפתח פרטי</strong>
+                <p>רק לבעלי התיבה יש את המפתח שפותח אותה וקורא את המכתבים.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption><strong>תרגיל המנעול הפתוח.</strong> אפשר לשלוח לכל העולם מנעולים פתוחים בדואר. כל אחד יכול להקליק אותם לסגירה. רק לכם יש את המפתח שפותח. זו הצפנת מפתח ציבורי.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>בפועל האינטרנט משתמש בשני הסוגים. הצפנת מפתח ציבורי איטית, אז משתמשים בה רק בתחילת החיבור — כדי להסכים על מפתח סימטרי טרי. אחר כך המנעול המהיר (AES) מגן על הנתונים עצמם. זיכרו את זה: המחשב הקוונטי תוקף בעיקר את <span class="mark">הצעד הראשון, לא את השני</span>.</p>
+          <h3>למה אי אפשר פשוט לחשב את המפתח הפרטי?</h3>
+          <p>המפתח הציבורי והפרטי קשורים במתמטיקה. אז למה תוקף לא מסתכל על הציבורי ומחשב את הפרטי? כי הקשר עובר דרך <strong>בעיה חד־כיוונית</strong>: קל מאוד לכיוון אחד, קשה עד כאב לחזור אחורה.</p>
+          <p>ב־RSA החידה היא כפל. להכפיל שני מספרים ראשוניים לוקח רגע. לקחת את התוצאה ולמצוא שוב את שני הראשוניים (פירוק לגורמים) — קשה מאוד כשהמספרים גדולים. RSA אמיתי עם 2048 סיביות משתמש במספר בן כ־617 ספרות.</p>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> תרשים · רחוב חד־כיווני</div>
+          <div class="figure-body">
+            <div class="oneway">
+              <div class="easy"><strong>קדימה · קל</strong><p>17 × 19 = 323<br>כפל של ראשוניים</p></div>
+              <div class="arrow" aria-hidden="true">←</div>
+              <div class="hard"><strong>אחורה · קשה</strong><p>323 = ? × ?<br>פירוק לגורמים</p></div>
+            </div>
+          </div>
+          <figcaption><strong>פונקציית דלת סתרים.</strong> קל קדימה, קשה אחורה — אלא אם יש לכם את הסוד (ה«דלת»). בעקומים אליפטיים החידה אחרת (לוגריתם דיסקרטי), אבל הרעיון זהה.</figcaption>
+        </figure>
+
+        <div class="callout note">
+          <div class="label">רגע, ומה עם AES וגיבוב?</div>
+          <p>רובם בסדר, וזו בשורה טובה. פונקציות גיבוב (כמו <span class="ltr nowrap">SHA-256</span>) ומנעולים סימטריים (כמו AES) לא בנויים על מבנה מתמטי שנוח למחשב קוונטי לנצל. ההתקפה הקוונטית הידועה עליהם היא <strong>האלגוריתם של גרובר</strong>, שמאיץ חיפוש כוחני בערך כמו «שורש ריבועי». בקירוב גס: <span class="ltr nowrap">AES-128</span> מתנהג יותר כמו אבטחה של 64 סיביות מול תוקף קוונטי אידיאלי, ו־<span class="ltr nowrap">AES-256</span> כמו 128. לכן העצה הרגילה היא פשוט להשתמש ב־<span class="ltr nowrap">AES-256</span> וב־<span class="ltr nowrap">SHA-256</span> או ארוך יותר. הנזק האמיתי הוא למפתח הציבורי: RSA, דיפי־הלמן ועקומים אליפטיים. הם לא נחלשים. הם נשברים.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="quantum">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">02 · מחשב קוונטי</p>
+          <h2>לא מחשב מהיר יותר. מחשב מסוג אחר.</h2>
+          <p class="sub">הוא טוב בסוג מאוד מסוים של בעיות. במקרה רע בשבילנו — RSA ועקומים אליפטיים הם בדיוק הסוג הזה.</p>
+        </div>
+        <div class="prose">
+          <h3>קודם מיתוס</h3>
+          <p>«מחשב קוונטי מנסה את כל התשובות בבת אחת.» לא בדיוק. אם זה היה נכון, הוא היה שובר גם את AES. הוא לא.</p>
+          <p><strong>קיוביט</strong> הוא גרסה קוונטית של ביט. הוא יכול להיות בתערובת (סופרפוזיציה) של 0 ושל 1. עם הרבה קיוביטים מקבלים תערובת ענקית של אפשרויות. הקאץ׳: כשמסתכלים על התוצאה, יוצאת תשובה אחת אקראית. האמנות באלגוריתם קוונטי היא לגרום לתשובות הלא נכונות לבטל זו את זו, ולנכונות להתחזק — כמו גלים במים — לפני שמסתכלים.</p>
+          <p>התרגיל הזה עובד רק בבעיות שיש בהן דפוס או קצב נסתר. לרוב הבעיות אין. לפירוק לגורמים — יש.</p>
+        </div>
+
+        <div class="callout analogy">
+          <div class="label">דימוי · מכונת כיוון</div>
+          <p>דמיינו שיר שבו תוף חוזר כל N שניות, קבור מתחת לרעש. להאזין שנייה־שנייה לוקח נצח למצוא את N. מכשיר כיוון שמהדהד רק עם דפוסים חוזרים יתפוס את הקצב כמעט מיד. <strong>האלגוריתם של שור</strong> (1994) הוא מכשיר הכיוון הזה. הוא הופך «פרקו את המספר» ל«מצאו את הפעימה שחוזרת», וההפרעה הקוונטית מוצאת את הפעימה מהר. אחרי שיש פעימה, הגורמים מגיעים במתמטיקה רגילה.</p>
+        </div>
+
+        <div class="prose">
+          <p>אותו תרגיל שובר גם את חידת העקומים האליפטיים. אלגוריתם אחד מוריד מהרגליים את RSA, דיפי־הלמן, ECDH, ECDSA ו־EdDSA — כלומר כמעט את כל הצפנת המפתח הציבורי שבאינטרנט היום.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="threat">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">03 · למה זה מאיים</p>
+          <h2><span class="ltr nowrap">Q-Day</span>, ומגירה של סודות שכבר נאספים</h2>
+          <p class="sub">עוד אין מחשב כזה. אז למה לרוץ? כי אפשר להקליט היום ולפתוח מחר.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">מה נשבר ומה נשאר</caption>
+            <thead>
+              <tr>
+                <th>מה זה</th>
+                <th>למה משמש</th>
+                <th>התקפה קוונטית</th>
+                <th>מצב</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RSA</td>
+                <td>החלפת מפתחות, חתימות, תעודות</td>
+                <td>שור</td>
+                <td class="status-bad">נשבר</td>
+              </tr>
+              <tr>
+                <td>עקומים אליפטיים (ECDH, ECDSA, Ed25519)</td>
+                <td>החלפת מפתחות, חתימות, ארנקים קריפטוגרפיים</td>
+                <td>שור</td>
+                <td class="status-bad">נשבר</td>
+              </tr>
+              <tr>
+                <td>דיפי־הלמן הקלאסי</td>
+                <td>החלפת מפתחות</td>
+                <td>שור</td>
+                <td class="status-bad">נשבר</td>
+              </tr>
+              <tr>
+                <td><span class="ltr nowrap">AES-128</span></td>
+                <td>הצפנת נתונים</td>
+                <td>גרובר</td>
+                <td class="status-mid">נחלש</td>
+              </tr>
+              <tr>
+                <td><span class="ltr nowrap">AES-256, SHA-256/384</span></td>
+                <td>הצפנת נתונים, גיבוב</td>
+                <td>גרובר</td>
+                <td class="status-ok">בסדר</td>
+              </tr>
+              <tr>
+                <td><span class="ltr nowrap">ML-KEM, ML-DSA, SLH-DSA</span></td>
+                <td>התקנים החדשים</td>
+                <td>אין מעשית ידועה</td>
+                <td class="status-ok">נבנו לשם כך</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h3>«אבל עוד אין את המחשב הזה»</h3>
+          <p>נכון. כדי לשבור <span class="ltr nowrap">RSA-2048</span> צריך מחשב קוונטי גדול עם תיקון שגיאות. קוראים לו <strong>CRQC</strong> — מחשב קוונטי שרלוונטי לקריפטוגרפיה. אף אחד לא מחזיק אחד כזה היום, ואיש אינו יודע בדיוק מתי יופיע. היום שבו כן יופיע מכונה <strong><span class="ltr nowrap">Q-Day</span></strong>.</p>
+          <p>אז למה המרוץ? כי יש התקפה שכבר קורית:</p>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> תרשים · Harvest now, decrypt later</div>
+          <div class="figure-body">
+            <div class="harvest">
+              <div class="step">
+                <div class="big">📥</div>
+                <h3>היום · לקצור</h3>
+                <p>מישהו מקליט תעבורה מוצפנת. הוא לא מבין אותה עכשיו. הוא פשוט שם בקופסה.</p>
+              </div>
+              <div class="step">
+                <div class="big">⏳</div>
+                <h3>בינתיים · לחכות</h3>
+                <p>תיקים רפואיים, סודות מדינה וסודות עסקיים צריכים להישאר סוד הרבה יותר מכמה שנים.</p>
+              </div>
+              <div class="step">
+                <div class="big">📬</div>
+                <h3>אחר כך · לפענח</h3>
+                <p>ב־<span class="ltr nowrap">Q-Day</span> הקופסה נפתחת. כל מה שננעל ב־RSA או בעקומים אליפטיים הופך לקריא.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption><strong>האיום רטרואקטיבי.</strong> כמו מישהו שמצלם את כל הפתקים המוצפנים בכיתה, שומר את התמונות, ומחכה ליום שבו ישיג את מפתח הפענוח.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>יש דרך נקייה לחשוב על זה, מהחוקר מישל מוסקה (Michele Mosca). שואלים שלוש שאלות:</p>
+          <ul>
+            <li><strong>x</strong> — כמה שנים המידע שלי צריך להישאר סודי?</li>
+            <li><strong>y</strong> — כמה שנים ייקח לי לעבור להצפנה עמידה לקוונטים?</li>
+            <li><strong>z</strong> — כמה שנים עד שמחשב קוונטי ישבור את ההצפנה של היום?</li>
+          </ul>
+          <p>אם <span class="ltr">x + y &gt; z</span>, כבר יש בעיה. סיסמאות אולי צריכות שנה. נתוני בריאות או משפט — לעיתים 25 שנים ויותר. ארגונים גדולים לוקחים שנים רבות להחליף מערכות. לגבי z המומחים חלוקים, ולכן משאירים את זה כניחוש.</p>
+        </div>
+
+        <div class="mosca" id="mosca">
+          <h3>אי־השוויון של מוסקה · האם כבר מאחרים?</h3>
+          <p>הזיזו את הסליידרים. z הוא ניחוש שלכם, לא תאריך ידוע.</p>
+          <div class="sliders">
+            <label>x · כמה זמן לשמור סוד: <span id="mx-v">10 שנים</span>
+              <input id="mx" type="range" min="1" max="40" value="10">
+            </label>
+            <label>y · זמן מעבר למנעולים חדשים: <span id="my-v">6 שנים</span>
+              <input id="my" type="range" min="1" max="20" value="6">
+            </label>
+            <label>z · ניחוש עד <span class="ltr nowrap">Q-Day</span>: <span id="mz-v">15 שנים</span>
+              <input id="mz" type="range" min="1" max="40" value="15">
+            </label>
+          </div>
+          <div class="bar" aria-hidden="true">
+            <div class="track">
+              <span class="seg x" id="seg-x"></span>
+              <span class="seg y" id="seg-y"></span>
+              <span class="marker" id="marker-z"></span>
+            </div>
+            <small>כחול = שמירת סוד · זהב = מעבר · קו אדום = הניחוש ל־<span class="ltr nowrap">Q-Day</span></small>
+          </div>
+          <div id="mosca-out" class="mosca-out late" role="status"></div>
+        </div>
+
+        <div class="callout note">
+          <div class="label">כמה גדול המחשב צריך להיות?</div>
+          <p>השבבים הקוונטיים של היום מונים מאות עד כמה אלפי קיוביטים פיזיים, והם רועשים. כדי להריץ את שור על <span class="ltr nowrap">RSA-2048</span> צריך קיוביטים לוגיים — כלומר קיוביטים מתוקני־שגיאות, שכל אחד מהם בנוי מהרבה קיוביטים פיזיים. ההערכות יורדות עם הזמן: לפני כמה שנים דיברו על עשרות מיליוני קיוביטים פיזיים; הערכות חדשות יותר קטנות בהרבה. קו הסיום מתקרב משני הצדדים: החומרה משתפרת, והאלגוריתמים נהיים זולים יותר. לכן גופי תקינה קובעים תאריכי יעד, במקום לחכות להדגמה.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="pqc">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">04 · המנעולים החדשים</p>
+          <h2>Post-Quantum Cryptography, בלי מחשב קוונטי</h2>
+          <p class="sub">PQC היא תוכנה רגילה על מחשבים רגילים. פשוט חידות אחרות — כאלה שלמחשב קוונטי כנראה אין קיצור אליהן.</p>
+        </div>
+
+        <div class="callout warn">
+          <div class="label">בלבול נפוץ</div>
+          <p><strong>PQC ≠ הצפנה קוונטית.</strong> PQC לא צריך חומרה קוונטית. זו מתמטיקה חדשה שרצה בטלפון ובשרת. «הצפנה קוונטית» (כמו QKD, חלוקת מפתחות קוונטית) היא דבר אחר: פיזיקה וציוד מיוחד.</p>
+        </div>
+
+        <div class="prose">
+          <p>ב־2016 סוכנות התקינה האמריקאית NIST פתחה תחרות פומבית. קריפטוגרפים מכל העולם הגישו 69 מועמדים שלמים, ואז בילו שנים בתקיפת העיצובים אלה של אלה. כמה נפלו בדרך, חלקם דרמטית. הניצולים הפכו לתקנים ב<strong>אוגוסט 2024</strong>:</p>
+        </div>
+
+        <div class="algos">
+          <article class="card algo">
+            <div class="top">
+              <div>
+                <div class="name ltr">ML-KEM</div>
+                <div class="aka">לשעבר CRYSTALS-Kyber · <span class="ltr nowrap">FIPS 203</span></div>
+              </div>
+              <span class="chip teal">KEM · מפתח</span>
+            </div>
+            <p><strong>מחליף:</strong> החלפת מפתחות של RSA / ECDH. כך שני מחשבים מסכימים על מפתח סודי. זה המנעול שמגן מפני Harvest now, decrypt later.</p>
+            <dl>
+              <dt>מתמטיקה</dt><dd>סריגים מודולריים</dd>
+              <dt>מהירות</dt><dd>מהיר מאוד</dd>
+              <dt>גודל</dt><dd>מפתחות של כ־1 קילו־בתים</dd>
+            </dl>
+          </article>
+          <article class="card algo">
+            <div class="top">
+              <div>
+                <div class="name ltr">ML-DSA</div>
+                <div class="aka">לשעבר CRYSTALS-Dilithium · <span class="ltr nowrap">FIPS 204</span></div>
+              </div>
+              <span class="chip gold">חתימה</span>
+            </div>
+            <p><strong>מחליף:</strong> חתימות RSA / ECDSA. הבחירה הכללית להוכיח מי אתם: תעודות, עדכוני תוכנה, התחברויות.</p>
+            <dl>
+              <dt>מתמטיקה</dt><dd>סריגים מודולריים</dd>
+              <dt>מהירות</dt><dd>מהיר</dd>
+              <dt>גודל</dt><dd>חתימות של כ־2–3 קילו־בתים</dd>
+            </dl>
+          </article>
+          <article class="card algo">
+            <div class="top">
+              <div>
+                <div class="name ltr">SLH-DSA</div>
+                <div class="aka">לשעבר SPHINCS+ · <span class="ltr nowrap">FIPS 205</span></div>
+              </div>
+              <span class="chip coral">חתימת גיבוי</span>
+            </div>
+            <p><strong>תוכנית הגיבוי.</strong> בנוי רק מפונקציות גיבוב, אבן הבניין הכי אמינה שיש. גדול ואיטי יותר, אבל הביטחון שלו לא תלוי בסריגים בכלל.</p>
+            <dl>
+              <dt>מתמטיקה</dt><dd>פונקציות גיבוב</dd>
+              <dt>מהירות</dt><dd>איטי לחתום</dd>
+              <dt>גודל</dt><dd>חתימות של כ־8–50 קילו־בתים</dd>
+            </dl>
+          </article>
+        </div>
+
+        <div class="prose">
+          <p>עוד שניים בדרך: <strong class="ltr">FN-DSA</strong> (לשעבר Falcon), חתימת סריג קומפקטית שנמצאת בתהליך תקינה כ־<span class="ltr nowrap">FIPS 206</span>, ו־<strong class="ltr">HQC</strong>, החלפת מפתחות שנבחרה ב־2025 כגיבוי ל־<span class="ltr nowrap">ML-KEM</span> כי היא בנויה על מתמטיקה אחרת (קודי תיקון שגיאות). ה«מתמטיקה אחרת» הזו חשובה בחדשות שלמטה.</p>
+
+          <h3>רגע, מה זה סריג?</h3>
+          <p>שניים משלושת התקנים נשענים על <strong>סריגים</strong> (lattices), אז כדאי לקבל תחושה. סריג הוא רשת נקודות שחוזרת לנצח, כמו נקודות על מחברת משבצות. בדו־ממד אפשר לתאר את כל הרשת בשני חצים: כל נקודה היא «כמה פעמים חץ א׳ ועוד כמה פעמים חץ ב׳». לחצים קוראים בסיס.</p>
+          <p>העובדה החשובה: <span class="mark">אותה רשת אפשר לתאר בחצים נוחים או בחצים נוראיים.</span></p>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> תרשים · אותה רשת, שני תיאורים</div>
+          <div class="figure-body">
+            <div class="lattice-vis">
+              <div>
+                <div class="grid-demo" role="img" aria-label="רשת נקודות עם כוכב שמסמן יעד"></div>
+                <p><strong>מפתח פרטי:</strong> חצים קצרים וכמעט ניצבים. קל למצוא את הנקודה הקרובה לכוכב.</p>
+              </div>
+              <div>
+                <div class="grid-demo" role="img" aria-label="אותה רשת נקודות מזווית מסובכת"></div>
+                <p><strong>מפתח ציבורי:</strong> חצים ארוכים וכמעט מקבילים. אותן נקודות, אבל קל ללכת לאיבוד.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption><strong>ניווט בעיר.</strong> «לכו 3 רחובות מזרחה ו־2 צפונה» — קל. עכשיו מישהו נותן הוראות בשני רחובות כמעט מקבילים: «4,017 צעדים בשדרה האלכסונית, אחר כך מינוס 3,998 ברחוב המשופע.» בתיאוריה תגיעו. בפועל, מנקודה אקראית, קשה לדעת איזה צומת הכי קרוב. בדו־ממד עוד אפשר לנחש בעין. ב־500 ממדים אף אחד — קלאסי או קוונטי — לא יודע לעשות את זה ביעילות.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3>Learning With Errors — המנוע בתוך <span class="ltr nowrap">ML-KEM</span></h3>
+          <p>החידה הספציפית נקראת <strong class="ltr">LWE</strong>, למידה עם שגיאות. זה אלגברה של תיכון עם טוויסט: לכל משוואה מוסיפים קצת רעש. בלי רעש זו תרגיל כיתה. עם רעש של פלוס־מינוס 1, כל שיטה ש«פותרת» נדחית בידי המשוואות האחרות. מעבירים את זה למאות נעלמים, עם מספרים שמתעגלים כמו שעון, ומקבלים בעיה שעומדת בהתקפות כבר כעשרים שנה.</p>
+          <p>כדי שמפתחות לא יהיו ענקיים, <span class="ltr nowrap">ML-KEM</span> ו־<span class="ltr nowrap">ML-DSA</span> משתמשים בגרסה עם סימטריה פנימית (Module-LWE). לכן מפתח <span class="ltr nowrap">ML-KEM</span> הוא בערך קילו־בתים אחד, לא עשרות. המחיר: המבנה הוא גם דבר שתוקף יכול לנסות לנצל. עד עכשיו לא יצא מזה דבר מעשי — וזה בדיוק מה שהחדשות של השבוע בדקו מחדש.</p>
+          <p>יש חלופות בלי המבנה הזה, למשל FrodoKEM (LWE «רגיל») ו־Classic McEliece (קודים). שתיהן שמרניות יותר וגם מגושמות יותר. סוכנויות באירופה, למשל BSI בגרמניה, כבר ממליצות עליהן לשימושים שדורשים ביטחון גבוה במיוחד.</p>
+          <h3>מה תרגישו בפועל: גודל</h3>
+          <p>האלגוריתמים החדשים מהירים, לעיתים מהירים מ־RSA. איפה שכואב זה הגודל. מפתחות וחתימות גדולים בהרבה, וזה משנה בלחיצת יד של האתר (TLS), בתעודות, במכשירי IoT ובכל מקום ששולח הרבה הודעות קטנות. עקומים אליפטיים היו זעירים. <span class="ltr nowrap">ML-KEM</span> עולה בערך 2 קילו־בתים ללחיצת יד — סביר לרוב הרשת. שרשראות תעודות של <span class="ltr nowrap">ML-DSA</span> מתנפחות מהר. ל־<span class="ltr nowrap">SLH-DSA</span> מפתחות קטנים וחתימות ענקיות. בוחרים כלי לפי העבודה.</p>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> תרשים · הכלאה, חגורה וכתפיות</div>
+          <div class="figure-body">
+            <div class="hybrid harvest">
+              <div class="step">
+                <h3 class="ltr">X25519</h3>
+                <p>מנעול קלאסי. ותיק ונבחן בקרב.</p>
+              </div>
+              <div class="step">
+                <h3 class="ltr">ML-KEM-768</h3>
+                <p>מנעול פוסט־קוונטי. חדש, בנוי ל־<span class="ltr nowrap">Q-Day</span>.</p>
+              </div>
+              <div class="step">
+                <h3>מפתח שיחה</h3>
+                <p>התוקף חייב לשבור <strong>את שניהם</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption><strong>הכלאה.</strong> השילוב הזה, שלעיתים נקרא <code class="ltr">X25519MLKEM768</code>, כבר דלוק כברירת מחדל בדפדפנים וב־CDN גדולים. נתח גדול מתעבורת הרשת כבר פוסט־קוונטי היום.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="part" id="world">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">05 · מי עושה מה</p>
+          <h2>מדינות, חברות, ודפדפן שכבר התחיל</h2>
+          <p class="sub">לא צריך להיות פיזיקאי קוונטי. צריך מלאי של מנעולים ותוכנית החלפה.</p>
+        </div>
+
+        <div class="orgs">
+          <article class="card">
+            <span class="chip teal">ארה״ב · NIST</span>
+            <h3>התקנים עצמם</h3>
+            <p>NIST ניהלה את התחרות ופרסמה באוגוסט 2024 את <span class="ltr nowrap">FIPS 203</span>, 204 ו־205. באוקטובר 2026 היא קבעה קו סיום: RSA ועקומים אליפטיים <strong>יצאו משימוש מומלץ אחרי 2030</strong> ו<strong>ייאסרו אחרי 2035</strong> בתקנים שלה.</p>
+          </article>
+          <article class="card">
+            <span class="chip gold">ארה״ב · CISA</span>
+            <h3>לעזור לארגונים לעבור</h3>
+            <p>סוכנות הסייבר האמריקאית CISA מפעילה יוזמת PQC: הנחיות, מלאי קריפטוגרפי, וסיוע לממשל ולתשתיות קריטיות להתחיל את המעבר לפני שיש מחשב ששובר מפתחות.</p>
+          </article>
+          <article class="card">
+            <span class="chip blue">אירופה</span>
+            <h3>גיבוי שמרני יותר</h3>
+            <p>חלק מסוכנויות אירופה, למשל BSI בגרמניה, ממליצות לשימושים רגישים גם על אלגוריתמים «שמרניים» יותר כמו FrodoKEM ו־Classic McEliece — גדולים יותר, עם פחות מבנה פנימי לתקוף.</p>
+          </article>
+          <article class="card">
+            <span class="chip coral">תעשייה</span>
+            <h3>דפדפנים ושמונה חברות</h3>
+            <p>דפדפנים ופלטפורמות גדולות כבר שולחים הכלאה פוסט־קוונטית. ב־2 בדצמבר 2026 פרסמו Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ו־Oracle הצהרה משותפת שתומכת בהנחיית ממשל ארה״ב לעבור לאלגוריתמי NIST בהקדם.</p>
+          </article>
+        </div>
+
+        <div class="prose">
+          <h3>תוכנית מעבר שאפשר באמת לעשות</h3>
+          <p>השיעור האמיתי של 2026 הוא <strong>גמישות קריפטוגרפית</strong> (crypto-agility): האלגוריתם שתבחרו היום אולי לא יהיה זה שתריצו ב־2035. בונים כך שהחלפה היא שינוי הגדרה, לא כתיבה מחדש של הכול.</p>
+          <ol>
+            <li>למפות איפה משתמשים במפתח ציבורי: אתרים, VPN, SSH, חתימות קוד, מסדי נתונים, ספקים, מכשירים. אי אפשר להחליף מה שלא רואים.</li>
+            <li>לדרג לפי «חיי מדף». סודות של עשר שנים ויותר, ומפתחות שורש ארוכי־חיים, קודם.</li>
+            <li>להדליק הכלאת מפתחות עכשיו. זו הזכייה הכי זולה מול Harvest now, decrypt later. ספריות TLS, דפדפנים, CDN ו־OpenSSH כבר תומכים.</li>
+            <li>לתכנן חתימות בזהירות: תעודות גדולות יותר, מגבלות חומרה. לבדוק <span class="ltr nowrap">ML-DSA</span>. לשקול <span class="ltr nowrap">SLH-DSA</span> לקושחה ולשורשים כשרוצים מקסימום זהירות.</li>
+            <li>לא להמציא מימוש לבד. לא לחכות ל«תקן הסופי־סופי». לא לזרוק עדיין את ההצפנה הקלאסית (הכלאה). ולא להאמין לספק שמוכר «עמיד לקוונטים» בלי לנקוב באיזה אלגוריתם NIST.</li>
+          </ol>
+        </div>
+
+        <div class="part-head" style="margin-top:2.4rem">
+          <p class="part-num">על ציר הזמן</p>
+          <h2>חמישים שנה בגלילה אחת</h2>
+        </div>
+        <div class="timeline">
+          <article class="tl card">
+            <div class="when">1977</div>
+            <h3>נולד RSA</h3>
+            <p>ריווסט, שמיר ואדלמן מפרסמים מערכת מפתח ציבורי מעשית. הביטחון נשען על כך שפירוק לגורמים קשה.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">1985</div>
+            <h3>עקומים אליפטיים</h3>
+            <p>קובליץ ומילר מציעים בנפרד: אותה רמת ביטחון כמו RSA, עם מפתחות קטנים בהרבה. יחד הם מגינים על רוב האינטרנט.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">1994 · האזהרה</div>
+            <h3>האלגוריתם של שור</h3>
+            <p>פיטר שור מראה שמחשב קוונטי יכול לפרק לגורמים ולפתור לוגריתם דיסקרטי ביעילות. אין מכונה שתריץ את זה, והעולם בעיקר משיק כתף.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">2005</div>
+            <h3>Learning With Errors</h3>
+            <p>עודד רגב מציג את LWE, הבעיה שמאחורי רוב קריפטוגרפיית הסריגים של היום.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">2016</div>
+            <h3>NIST פותחת תחרות</h3>
+            <p>תהליך פומבי רב־שנים. 69 הגשות שלמות בסיבוב הראשון.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">2022</div>
+            <h3>זוכים — והפתעה כואבת</h3>
+            <p>נבחרים Kyber, Dilithium, Falcon ו־SPHINCS+. באותה שנה SIKE, מועמד פינליסט, נשבר בכשעה על מחשב נייד. תזכורת למה בודקים בפומבי ושומרים גיבוי.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">אוגוסט 2024 · תקנים</div>
+            <h3><span class="ltr nowrap">ML-KEM, ML-DSA</span> ו־<span class="ltr nowrap">SLH-DSA</span> הופכים לתקן אמריקאי</h3>
+            <p>מתפרסמים <span class="ltr nowrap">FIPS 203</span>, 204 ו־205. דפדפנים ופלטפורמות גדולות כבר מתחילים לשלוח הכלאת מפתחות פוסט־קוונטית.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">מרץ 2025</div>
+            <h3>HQC נבחר כ־KEM גיבוי</h3>
+            <p>החלפת מפתחות מבוססת קודים, כדי שלא כל הביצים יהיו בסל הסריגים.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">אוקטובר 2026 · יעד</div>
+            <h3>NIST קובעת תאריך סיום ל־RSA ולעקומים</h3>
+            <p>ייצאו משימוש מומלץ אחרי 2030, וייאסרו אחרי 2035.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">30 בנובמבר 2026 · החדשות</div>
+            <h3>Anthropic מוצאת התקפה קוונטית על סריגים מובְנים</h3>
+            <p>היא מכוונת למתמטיקה מאחורי <span class="ltr nowrap">ML-KEM</span> ו־<span class="ltr nowrap">ML-DSA</span>. היא «גלקטית», כלומר לא איום מעשי, אבל מורידה ביטחון ארוך־טווח במבנה. <a href="#news">הסבר למטה</a>.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">2 בדצמבר 2026</div>
+            <h3>שמונה חברות טק: לעבור כמה שיותר מהר</h3>
+            <p>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ו־Oracle מפרסמות הצהרה משותפת שתומכת בהנחיית ממשל ארה״ב.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="news">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">06 · חדשות, בפשוט</p>
+          <h2>התקפה «גלקטית», בלי פאניקה</h2>
+          <p class="sub">הכותרת נשמעת מפחידה. הנה מה שזה אומר — ומה שזה לא אומר. התאריכים לפי המדריך ב־pqc101.com (עודכן ב־3 בדצמבר 2026).</p>
+        </div>
+
+        <div class="news-grid">
+          <article class="card">
+            <p class="news-date">30 בנובמבר 2026</p>
+            <h3>סדק אמיתי בתיאוריה — לא פריצה בדפדפן</h3>
+            <p>מעבדת בינה מלאכותית (Anthropic) פרסמה אלגוריתם קוונטי חדש נגד בעיות הסריג המובְנה שמתחת ל־<span class="ltr nowrap">ML-KEM</span> ול־<span class="ltr nowrap">ML-DSA</span>. הוא מראה שהמבנה שעזר להקטין מפתחות אינו חף מחשד כמו שקיוו.</p>
+            <p>אף אחד לא יכול להשתמש בזה כדי לקרוא את התעבורה שלכם, היום או עם מכונה שאפשר לראות באופק. <span class="ltr nowrap">ML-KEM</span> בדפדפן לא הפסיק לעבוד. הוא עדיין הרבה יותר טוב מ־RSA מול תוקף קוונטי.</p>
+          </article>
+          <article class="card">
+            <p class="news-date">2 בדצמבר 2026</p>
+            <h3>שמונה חברות אומרות: תתחילו עכשיו</h3>
+            <p>למה למהר אם ההתקפה לא מעשית? בכלל ישן בקריפטוגרפיה: התקפות רק משתפרות, אף פעם לא נחלשות. האלגוריתם הגלקטי של היום הוא נקודת הפתיחה של מחר.</p>
+            <p>ויש שעון חדש. זה לא יצא מעשור של שחיקה אקדמית איטית. זה יצא ממעבדת בינה מלאכותית. אם AI מאיץ את מציאת החולשות, השאלה היא לא רק «מתי יגיע המחשב הקוונטי», אלא גם «כמה מהר נגלה בעיות שלא ראינו».</p>
+          </article>
+          <article class="card">
+            <p class="news-date">אוקטובר 2026</p>
+            <h3>NIST סוגרת את הדלת על המנעולים הישנים</h3>
+            <p>RSA ועקומים אליפטיים ייצאו משימוש מומלץ אחרי 2030, וייאסרו בתקני NIST אחרי 2035. זה לא ניחוש של בלוג — זה לוח זמנים רשמי למעבר.</p>
+          </article>
+          <article class="card">
+            <p class="news-date">אוגוסט 2024 · מרץ 2025</p>
+            <h3>יש תקנים, ויש גם גיבוי</h3>
+            <p><span class="ltr nowrap">FIPS 203</span>/204/205 הפכו לתקן באוגוסט 2024. במרץ 2025 נבחר HQC כהחלפת מפתחות גיבוי, על מתמטיקה של קודים ולא של סריגים — כדי שלא נשים את כל הביצים בסל אחד.</p>
+          </article>
+        </div>
+
+        <div class="callout analogy">
+          <div class="label">מה זה «גלקטי»?</div>
+          <p>מדעני מחשב קוראים לאלגוריתם גלקטי כשהוא מהיר יותר מכולם על הנייר, אבל רק על קלטים כל כך ענקיים שלעולם לא שווה להריץ אותם על שום דבר שנכנס לכדור הארץ (או לגלקסיה). הוא מנצח את המרוץ בתיאוריה, ולא מגיע לזינוק האמיתי. דימוי: מישהו מוכיח שמסלול חדש מדמשק לחיפה קצר יותר, אבל הוא מנצח את הכביש רק אם נוהגים משאית באורך מיליון קילומטרים. מעניין, אמיתי, ראוי לפרסום. לא מגיע אף אחד מהר יותר.</p>
+        </div>
+
+        <div class="callout note">
+          <div class="label">המסקנה</div>
+          <p>זה לא אומר «תפסיקו להשתמש ב־<span class="ltr nowrap">ML-KEM</span>». לעזוב את RSA ואת העקומים עדיין דחוף, ו־<span class="ltr nowrap">ML-KEM</span> עדיין ברירת המחדל הנכונה. זה אומר: להתחיל עכשיו, להשתמש בהכלאה, ולוודא שאפשר להחליף אלגוריתם מהר אם התמונה תשתנה שוב. <span class="ltr nowrap">ML-KEM, ML-DSA</span> ו־<span class="ltr nowrap">FN-DSA</span> כולם על סריגים מובְנים. <span class="ltr nowrap">SLH-DSA</span> (גיבוב) ו־HQC (קודים) לא. חדשות כאלה מחזקות את הצורך באפשרויות בלי סריגים, במיוחד לחתימות ארוכות־חיים כמו קושחה ותעודות שורש.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="bitcoin">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">07 · ומה עם ביטקוין?</p>
+          <h2>אותה חידה, ארנק אחר</h2>
+          <p class="sub">השאלה שמגיעה הכי הרבה. קצר, בלי תחזית מחירים ובלי המלצה לקנות או למכור.</p>
+        </div>
+        <div class="callout warn">
+          <div class="label">לא ייעוץ פיננסי</div>
+          <p>הקטע הזה מסביר את הקריפטוגרפיה. הוא לא עצה לקנות, למכור או להחזיק דבר, ואינו מנבא מחירים.</p>
+        </div>
+        <div class="prose">
+          <ul>
+            <li>ביטקוין חותם עסקאות בעקומים אליפטיים (ECDSA, ומאז Taproot גם שנור). האלגוריתם של שור שובר את שניהם. מחשב קוונטי גדול יכול לחשב מפתח פרטי ממפתח ציבורי ולבזבז את המטבעות.</li>
+            <li>כרייה וכתובות משתמשות בגיבוב (<span class="ltr nowrap">SHA-256</span> ו־RIPEMD-160). גרובר נותן רק האצת שורש ריבועי. הדאגה האמיתית היא החתימות, לא הכרייה.</li>
+            <li>הסכנה תלויה אם המפתח הציבורי כבר גלוי על השרשרת. חלק מהמטבעות מראים אותו; רבים מראים רק גיבוב שלו עד שמוציאים אותם.</li>
+            <li>ניתוח של Glassnode מ־2026 מעריך שכ־30% מכל הביטקוין (כ־6 מיליון BTC) יושב בפלטים שהמפתח הציבורי שלהם כבר חשוף. כ־1.7 מיליון BTC מתוכם בפלטים ישנים מסוג pay-to-public-key, רבים מ־2009–2010 שמעולם לא זזו. רוב היתר נחשף בגלל שימוש חוזר בכתובת.</li>
+            <li>אתריום ורוב השרשראות האחרות גם הן על חתימות עקום אליפטי. כל חשבון אתריום שכבר שלח עסקה חשף את המפתח הציבורי שלו.</li>
+          </ul>
+          <p>אף אחד לא יכול לגנוב ביטקוין עם מחשב קוונטי היום. אבל התיקון דורש שנים של הסכמה, ואז כל מחזיק צריך להעביר בעצמו למען כתובת עמידה לקוונטים. לכן העבודה צריכה להתחיל הרבה לפני <span class="ltr nowrap">Q-Day</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="glossary">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">08 · מילון מונחים</p>
+          <h2>כל ראשי התיבות, בשורה אחת</h2>
+          <p class="sub">חיפשו מילה. כל מונח מוסבר בשפה של כיתה י׳.</p>
+        </div>
+        <div class="glossary-tools">
+          <input id="glossary-search" type="search" placeholder="חיפוש במילון, למשל Q-Day או סריג" aria-label="חיפוש במילון המונחים">
+        </div>
+        <dl class="glossary">
+          <div class="term"><dt>הצפנה סימטרית</dt><dd>מפתח משותף אחד נועל ופותח. מהיר. דוגמה: AES. מול קוונטים בדרך כלל בסדר (משתמשים במפתחות 256 סיביות).</dd></div>
+          <div class="term"><dt>הצפנת מפתח ציבורי (אסימטרית)</dt><dd>מפתח שכולם יכולים להשתמש בו, ומפתח פרטי שרק אתם מחזיקים. משמשת להסכים על מפתחות ולחתום. את זה הקוונטים שוברים.</dd></div>
+          <div class="term"><dt>RSA</dt><dd>מערכת מ־1977 שמבוססת על קושי לפרק מספרים גדולים לגורמים. נשברת בידי האלגוריתם של שור.</dd></div>
+          <div class="term"><dt>ECC (עקומים אליפטיים)</dt><dd>הצפנת מפתח ציבורי קטנה ומהירה יותר (ECDH, ECDSA, Ed25519, X25519). גם היא נשברת בידי שור.</dd></div>
+          <div class="term"><dt>פונקציית גיבוב (hash)</dt><dd>הופכת כל מידע לטביעת אצבע קצרה. אי אפשר לחזור אחורה או למצוא שני קלטים עם אותה טביעה. דוגמה: <span class="ltr nowrap">SHA-256</span>.</dd></div>
+          <div class="term"><dt>חתימה דיגיטלית</dt><dd>הוכחה מתמטית שההודעה באה ממחזיק המפתח הפרטי, ושלא שינו אותה.</dd></div>
+          <div class="term"><dt>KEM</dt><dd>Key Encapsulation Mechanism — דרך לשני צדדים להגיע לאותו מפתח סודי מעל ערוץ פתוח. <span class="ltr nowrap">ML-KEM</span> הוא אחד.</dd></div>
+          <div class="term"><dt>קיוביט</dt><dd>הגרסה הקוונטית של ביט. יכול להיות בסופרפוזיציה של 0 ו־1, וקיוביטים יכולים להיות שלובים (entangled).</dd></div>
+          <div class="term"><dt>האלגוריתם של שור</dt><dd>אלגוריתם קוונטי מ־1994 שמפרק לגורמים ופותר לוגריתם דיסקרטי ביעילות. גומר את RSA ואת ECC.</dd></div>
+          <div class="term"><dt>האלגוריתם של גרובר</dt><dd>האצה קוונטית לחיפוש כוחני. בקירוב חוצה לשניים את סיביות הביטחון של מפתחות סימטריים ושל גיבוב.</dd></div>
+          <div class="term"><dt>CRQC</dt><dd>מחשב קוונטי שרלוונטי לקריפטוגרפיה: גדול ואמין מספיק כדי לשבור <span class="ltr nowrap">RSA-2048</span> או ECC בפועל.</dd></div>
+          <div class="term"><dt><span class="ltr nowrap">Q-Day</span></dt><dd>היום שבו קיים CRQC. אף אחד לא יודע מתי.</dd></div>
+          <div class="term"><dt>Harvest now, decrypt later</dt><dd>להקליט מידע מוצפן היום, כדי לפענח אותו כשיהיה מחשב קוונטי.</dd></div>
+          <div class="term"><dt>PQC</dt><dd>Post-Quantum Cryptography — אלגוריתמים קלאסיים שתוכננו לעמוד בהתקפות קוונטיות. רצים על חומרה רגילה.</dd></div>
+          <div class="term"><dt>QKD</dt><dd>Quantum Key Distribution — משתמש בפיזיקה ובחומרה מיוחדת לשיתוף מפתחות. דבר אחר מ־PQC.</dd></div>
+          <div class="term"><dt>סריג (lattice)</dt><dd>רשת נקודות שחוזרת בהרבה ממדים. למצוא וקטורים קצרים או נקודות קרובות נחשב קשה, גם למחשב קוונטי.</dd></div>
+          <div class="term"><dt>LWE</dt><dd>Learning With Errors — לפתור משוואות ליניאריות עם רעש אקראי קטן בכל אחת. הבעיה המרכזית מאחורי <span class="ltr nowrap">ML-KEM</span> ו־<span class="ltr nowrap">ML-DSA</span>.</dd></div>
+          <div class="term"><dt>סריגים מובְנים / מודולריים</dt><dd>סריגים עם סימטריה אלגברית נוספת, שמשמשים להקטין מפתחות. ההתקפה של השבוע מכוונת למבנה הזה.</dd></div>
+          <div class="term"><dt><span class="ltr nowrap">ML-KEM</span> (<span class="ltr nowrap">FIPS 203</span>)</dt><dd>תקן החלפת המפתחות הפוסט־קוונטי. לשעבר Kyber.</dd></div>
+          <div class="term"><dt><span class="ltr nowrap">ML-DSA</span> (<span class="ltr nowrap">FIPS 204</span>)</dt><dd>תקן החתימה הפוסט־קוונטית לשימוש כללי. לשעבר Dilithium.</dd></div>
+          <div class="term"><dt><span class="ltr nowrap">SLH-DSA</span> (<span class="ltr nowrap">FIPS 205</span>)</dt><dd>חתימה פוסט־קוונטית מבוססת גיבוב. שמרנית מאוד, חתימות גדולות. לשעבר SPHINCS+.</dd></div>
+          <div class="term"><dt><span class="ltr nowrap">FN-DSA</span></dt><dd>חתימת סריג קומפקטית, לשעבר Falcon. בתהליך תקינה כ־<span class="ltr nowrap">FIPS 206</span>.</dd></div>
+          <div class="term"><dt>HQC</dt><dd>KEM מבוסס קודים שנבחר ב־2025 כגיבוי לא־סריגי ל־<span class="ltr nowrap">ML-KEM</span>.</dd></div>
+          <div class="term"><dt>הכלאה (hybrid)</dt><dd>להריץ אלגוריתם קלאסי ופוסט־קוונטי יחד, כך שהתוקף חייב לשבור את שניהם. דוגמה: <span class="ltr nowrap">X25519MLKEM768</span>.</dd></div>
+          <div class="term"><dt>גמישות קריפטוגרפית</dt><dd>לבנות מערכות כך שאפשר להחליף אלגוריתם מהר, בלי לכתוב מחדש ובלי חומרה חדשה.</dd></div>
+          <div class="term"><dt>אלגוריתם גלקטי</dt><dd>מהיר בתיאוריה, אבל רק על קלטים כל כך גדולים שלעולם לא מעשי להריץ.</dd></div>
+          <div class="term"><dt>FIPS</dt><dd>תקנים פדרליים אמריקאיים שמפרסמת NIST. שם גרים האלגוריתמים הרשמיים של PQC.</dd></div>
+          <div class="term"><dt>CBOM</dt><dd>Cryptographic bill of materials — מלאי: איפה ואיך המערכות שלכם משתמשות בהצפנה.</dd></div>
+          <div class="term"><dt>אי־השוויון של מוסקה</dt><dd>אם (חיי מדף של המידע + זמן מעבר) גדול מזמן עד <span class="ltr nowrap">Q-Day</span>, אתם כבר חשופים.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="part" id="quiz">
+      <div class="wrap">
+        <div class="part-head">
+          <p class="part-num">09 · חידון קצר</p>
+          <h2>שישה שאלות, משוב מיידי</h2>
+          <p class="sub">אין ציון לבגרות. יש סקרנות. לחצו, תראו למה, ועברו הלאה.</p>
+        </div>
+
+        <div class="quiz-card" id="quiz-card">
+          <div class="quiz-meta">
+            <span id="q-index">שאלה 1 מתוך 6</span>
+            <span>בחרו תשובה אחת</span>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="q-progress"></span></div>
+          <h3 id="q-text"></h3>
+          <div class="options" id="options"></div>
+          <div id="feedback" class="feedback" hidden></div>
+          <div class="quiz-nav">
+            <button class="btn btn-primary" id="next-q" type="button" hidden>לשאלה הבאה</button>
+          </div>
+        </div>
+
+        <div class="quiz-card score" id="score-card" hidden>
+          <p>הציון שלכם</p>
+          <p class="big" id="score-num">0 / 6</p>
+          <p id="score-msg"></p>
+          <button class="btn btn-primary" id="restart-q" type="button">לנסות שוב</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>קרדיט למקור.</strong> הרעיונות בעמוד הזה נכתבו מחדש בעברית, במילים שלנו, בהשראת המדריך החופשי <a href="https://pqc101.com" rel="noopener noreferrer">pqc101.com</a> (עודכן ב־3 בדצמבר 2026, ד״ר Cintas). זה אינו תרגום מילה במילה.</p>
+          <p class="tiny">עובדות התקן (<span class="ltr"><span class="nowrap">FIPS 203/204/205</span>, <span class="nowrap">ML-KEM</span>, <span class="nowrap">ML-DSA</span>, <span class="nowrap">SLH-DSA</span></span>) ותאריכי החדשות נשמרו לפי המקור ולפי מידע פומבי ידוע. האתר הזה מיועד ללמידה בתיכון, לא לייעוץ אבטחה ולא לייעוץ פיננסי.</p>
+      <p class="tiny">קישורים להמשך: <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" rel="noopener noreferrer">פרויקט PQC של NIST</a> · <a href="https://www.cisa.gov/quantum" rel="noopener noreferrer">יוזמת CISA</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
