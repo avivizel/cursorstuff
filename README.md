@@ -17,7 +17,14 @@
 9. **מילון מונחים** — עם חיפוש
 10. **חידון** — שישה שאלות רב־ברירה ומשוב מיידי (רק JavaScript בדפדפן)
 
-## איך לראות
+## באוויר
+
+- אתר: [https://avivizel.github.io/cursorstuff/](https://avivizel.github.io/cursorstuff/)
+- קוד: [https://github.com/avivizel/cursorstuff](https://github.com/avivizel/cursorstuff)
+
+GitHub Pages עולה מ־`main` דרך Actions. אם שיניתם את שם הריפו ב־GitHub, עדכנו גם את שתי הכתובות האלה.
+
+## איך לראות במחשב שלכם
 
 אין התקנה. שלושה קבצים: `index.html`, `styles.css`, `app.js`.
 
