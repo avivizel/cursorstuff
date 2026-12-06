@@ -12,24 +12,22 @@
 4. **האיום** — Q-Day, Harvest now decrypt later, ומחשבון מוסקה אינטראקטיבי
 5. **המנעולים החדשים** — NIST FIPS 203/204/205: ML-KEM, ML-DSA, SLH-DSA; סריגים; הכלאה
 6. **מי עושה מה** — NIST, CISA, אירופה, דפדפנים, וציר זמן
-7. **חדשות** — לפי תאריכי pqc101.com (אוגוסט 2024, מרץ 2025, אוקטובר 2026, 30 בנובמבר 2026, 2 בדצמבר 2026)
+7. **חדשות** — 3 בדצמבר 2026 (NIST, דפדפנים); 2 בדצמבר (ממשל ארה״ב + שמונה חברות); 1 בדצמבר (NCSC); 30 בנובמבר (Anthropic); אוקטובר 2026; אוגוסט 2024 / מרץ 2025
 8. **ביטקוין** — הסבר קריפטוגרפי קצר, בלי ייעוץ פיננסי
 9. **מילון מונחים** — עם חיפוש
 10. **חידון** — שישה שאלות רב־ברירה ומשוב מיידי (רק JavaScript בדפדפן)
 
 ## GitHub
 
-הקוד נמצא בריפו הציבורי [avivizel/cursorstuff](https://github.com/avivizel/cursorstuff) (ריפו ריק שהיה כבר בחשבון).
+הקוד נמצא בריפו הציבורי [avivizel/cursorstuff](https://github.com/avivizel/cursorstuff).
 
-**הפעלת האתר ב־GitHub Pages** (פעם אחת, כדקה):
+**GitHub Pages עדיין לא פעיל.** כתובת `https://avivizel.github.io/cursorstuff/` מחזירה 404 עד שמפעילים Pages ידנית:
 
 1. פתחו [Settings → Pages](https://github.com/avivizel/cursorstuff/settings/pages)
 2. תחת **Build and deployment** → **Source** בחרו **Deploy from a branch**
 3. **Branch:** `main`, **Folder:** `/ (root)` → **Save**
 
-אחרי שהבנייה מסתיימת האתר יהיה ב־[https://avivizel.github.io/cursorstuff/](https://avivizel.github.io/cursorstuff/).
-
-אם תרצו שם ברור יותר, שנו את שם הריפו ב־GitHub (למשל `pqc-kita-yod`). כתובת Pages תתעדכן בהתאם.
+אם תרצו שם ברור יותר, שנו את שם הריפו ב־GitHub (למשל `pqc-kita-yod`).
 
 ## איך לראות במחשב שלכם
 

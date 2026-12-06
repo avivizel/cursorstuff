@@ -512,12 +512,12 @@
           <article class="card">
             <span class="chip teal">ארה״ב · NIST</span>
             <h3>התקנים עצמם</h3>
-            <p>NIST ניהלה את התהליך ופרסמה באוגוסט 2024 את <span class="ltr nowrap">FIPS 203</span>, 204 ו־205. ב־27 באוקטובר 2026 פורסם דוח המעבר <span class="ltr nowrap">IR 8547</span>: RSA, עקומים אליפטיים ודיפי־הלמן <strong>ייחשבו מיושנים אחרי 2030</strong> (עדיין מותרים, אבל רק אחרי בחינת סיכון) ו<strong>ייאסרו בתקני NIST אחרי 2035</strong>.</p>
+            <p>NIST ניהלה את התהליך ופרסמה באוגוסט 2024 את <span class="ltr nowrap">FIPS 203</span>, 204 ו־205. ב־27 באוקטובר 2026 פורסם דוח המעבר <span class="ltr nowrap">IR 8547</span>: RSA, עקומים אליפטיים ודיפי־הלמן <strong>ייחשבו מיושנים אחרי 2030</strong> (עדיין מותרים, אבל רק אחרי בחינת סיכון) ו<strong>ייאסרו בתקני NIST אחרי 2035</strong>. ב־3 בדצמבר 2026 אמרה NIST שהיא עדיין בטוחה בתקני ה־PQC, ומבקשת להאיץ את המעבר. לוח זמנים נוקשה יותר יפורסם בקרוב; תאריכים חדשים עוד לא פורסמו.</p>
           </article>
           <article class="card">
             <span class="chip gold">ארה״ב · CISA</span>
             <h3>לעזור לארגונים לעבור</h3>
-            <p>סוכנות הסייבר האמריקאית CISA מפעילה יוזמת PQC: הנחיות, מיפוי של איפה משתמשים בהצפנה ישנה, וסיוע לממשל ולתשתיות קריטיות להתחיל את המעבר לפני שיש מחשב ששובר מפתחות.</p>
+            <p>סוכנות הסייבר האמריקאית CISA מפעילה יוזמת PQC: הנחיות, מיפוי של איפה משתמשים בהצפנה ישנה, וסיוע לממשל ולתשתיות קריטיות להתחיל את המעבר לפני שיש מחשב ששובר מפתחות. ב־2 בדצמבר 2026 פרסמו CISA, NSA ומשרד מנהל הסייבר הלאומי (ONCD) הצהרה משותפת: אין איום מיידי ונרחב על ההצפנה שבשימוש, אבל צריך להאיץ את השדרוג ל־PQC.</p>
           </article>
           <article class="card">
             <span class="chip blue">גרמניה · BSI</span>
@@ -525,9 +525,14 @@
             <p>BSI ממליצה להשתמש במנעולים פוסט־קוונטיים בהכלאה עם מנעול קלאסי. לשימושים רגישים היא מעדיפה גם FrodoKEM — סריג בלי הסימטריה הפנימית של <span class="ltr nowrap">ML-KEM</span>, ולכן מפתחות גדולים יותר.</p>
           </article>
           <article class="card">
+            <span class="chip ok">בריטניה · NCSC</span>
+            <h3>הייעוץ לא השתנה</h3>
+            <p>ב־1 בדצמבר 2026 אמר המרכז הלאומי לאבטחת סייבר בבריטניה שהמחקר של Anthropic אינו איום מעשי על <span class="ltr nowrap">ML-KEM</span> ו־<span class="ltr nowrap">ML-DSA</span> שכבר רצים. להמשיך במעבר לפי לוח הזמנים הקיים: מיפוי ותוכניות עד 2028, עדיפות גבוהה עד 2031, סיום עד 2035.</p>
+          </article>
+          <article class="card">
             <span class="chip coral">תעשייה</span>
             <h3>דפדפנים ושמונה חברות</h3>
-            <p>Chrome מדליק הכלאת מפתחות כברירת מחדל מאז גרסה 131 (נובמבר 2024). ב־2 בדצמבר 2026 פרסמו Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ו־Oracle הצהרה משותפת שתומכת בהנחיית ממשל ארה״ב לעבור לאלגוריתמי NIST בהקדם.</p>
+            <p>Chrome מדליק הכלאת מפתחות כברירת מחדל מאז גרסה 131 (נובמבר 2024). ב־2 בדצמבר 2026 פרסמו Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ו־Oracle הצהרה משותפת שתומכת בהנחיית ממשל ארה״ב לעבור לאלגוריתמי NIST בהקדם. ב־3 בדצמבר 2026 Chrome אמר שב־15 במרץ 2027 הוא מתכוון להפסיק לבטוח במפתחות של רשויות תעודות על <span class="ltr nowrap">P-256</span>, ו־Mozilla הודיעה שהיא מאיצה את הפריסה הפוסט־קוונטית בפיירפוקס.</p>
           </article>
         </div>
 
@@ -599,14 +604,34 @@
             <p>היא מכוונת למתמטיקה מאחורי <span class="ltr nowrap">ML-KEM</span> ו־<span class="ltr nowrap">ML-DSA</span>. היא «גלקטית», כלומר לא איום מעשי, אבל מורידה ביטחון ארוך־טווח במבנה. <a href="#news">הסבר למטה</a>.</p>
           </article>
           <article class="tl card">
+            <div class="when">1 בדצמבר 2026</div>
+            <h3>NCSC: תיאוריה חשובה, לא איום מעשי</h3>
+            <p>בריטניה אומרת שהמחקר אינו איום על <span class="ltr nowrap">ML-KEM</span> ו־<span class="ltr nowrap">ML-DSA</span> שכבר רצים. הייעוץ נשאר: להמשיך במעבר לפי לוח הזמנים הקיים.</p>
+          </article>
+          <article class="tl card">
             <div class="when">2 בדצמבר 2026</div>
             <h3>שמונה חברות טק: לעבור כמה שיותר מהר</h3>
             <p>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ו־Oracle מפרסמות הצהרה משותפת שתומכת בהנחיית ממשל ארה״ב.</p>
           </article>
+          <article class="tl card">
+            <div class="when">2 בדצמבר 2026 · ממשל</div>
+            <h3>CISA, NSA ו־ONCD: אין איום מיידי ונרחב</h3>
+            <p>ההצפנה שבשימוש לא נשברת עכשיו בגלל בינה מלאכותית — אבל הזמן לשדרג, כולל ל־PQC. NSA מבקשת ממערכות ביטחון להאיץ מיד ולאמוץ <span class="ltr nowrap">CNSA 2.0</span>.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">3 בדצמבר 2026 · NIST</div>
+            <h3>NIST עדיין בטוחה בתקנים, ומבקשת להאיץ</h3>
+            <p>אחרי בדיקת המחקר של Anthropic: התקנים מחזיקים. לוח זמנים נוקשה יותר להוצאת אלגוריתמים ישנים יפורסם בקרוב; תאריכים חדשים עוד לא פורסמו.</p>
+          </article>
+          <article class="tl card">
+            <div class="when">3 בדצמבר 2026 · דפדפנים</div>
+            <h3>Chrome ופיירפוקס מאיצים את המעבר</h3>
+            <p>Chrome מתכוון, מ־15 במרץ 2027, להפסיק לבטוח במפתחות של רשויות תעודות על <span class="ltr nowrap">P-256</span> — לא איסור גורף על כל <span class="ltr nowrap">P-256</span> באינטרנט. Mozilla מאיצה את הפריסה הפוסט־קוונטית בפיירפוקס.</p>
+          </article>
         </div>
         <div class="recap">
           <div class="label">מה למדנו</div>
-          <p>יש תקן. יש תאריכים. דפדפנים כבר התחילו. המנעול שתבחרו היום אולי יוחלף שוב — לכן בונים גמיש.</p>
+          <p>יש תקן. יש תאריכים. דפדפנים כבר התחילו. השבוע גם NIST, ארה״ב ובריטניה אמרו: המנעולים החדשים מחזיקים — תאיצו בכל זאת. המנעול שתבחרו היום אולי יוחלף שוב, לכן בונים גמיש.</p>
         </div>
       </div>
     </section>
@@ -615,23 +640,51 @@
       <div class="wrap">
         <div class="part-head">
           <p class="part-num">06 · חדשות, בפשוט</p>
-          <h2>התקפה «גלקטית», בלי פאניקה</h2>
-          <p class="sub">הכותרת נשמעת מפחידה. הנה מה שזה אומר — ומה שזה לא אומר. התאריכים נבדקו מול המקורות, לא רק מול pqc101.com.</p>
+          <h2>התקפה «גלקטית», ואז שבוע של תשובות</h2>
+          <p class="sub">NIST, ממשלות ודפדפנים הגיבו. הנה מה שנאמר במקורות — בלי להמציא תאריכים, ובלי פאניקה.</p>
         </div>
-        <p class="bridge">הציר למעלה נגמר בשני תאריכים צמודים. זה אותו סיפור, משתי זוויות: סדק בתיאוריה, והודעה לא להיכנס לפאניקה — וגם לא לחכות.</p>
+        <p class="bridge">אחרי המחקר של Anthropic הגיעו הצהרות רשמיות: התקנים מחזיקים, המעבר לא נעצר — והוא צריך להיות מהיר יותר.</p>
 
         <div class="news-grid">
           <article class="card">
-            <p class="news-date">30 בנובמבר 2026</p>
-            <h3>סדק אמיתי בתיאוריה — לא פריצה בדפדפן</h3>
-            <p>Anthropic פרסמה אלגוריתם קוונטי חדש נגד בעיות הסריג המובְנה שמתחת ל־<span class="ltr nowrap">ML-KEM</span> ול־<span class="ltr nowrap">ML-DSA</span>. הוא מראה שהמבנה שעזר להקטין מפתחות אינו תמים כמו שקיוו.</p>
-            <p>אף אחד לא יכול להשתמש בזה כדי לקרוא תעבורה, היום או עם מכונה שאפשר לראות באופק. <span class="ltr nowrap">ML-KEM</span> בדפדפן לא הפסיק לעבוד. הוא עדיין הרבה יותר טוב מ־RSA מול תוקף קוונטי.</p>
+            <p class="news-date">3 בדצמבר 2026</p>
+            <h3>NIST: עדיין בטוחה בתקנים — תאיצו את המעבר</h3>
+            <p>NIST בדקה את המחקר האחרון של Anthropic, והיא עדיין בטוחה בתקני ה־PQC שלה. היא קוראת לארגונים להאיץ בנחישות את המעבר שכבר תכננו, ולתת עדיפות למערכות בסיכון גבוה ולמערכות קריטיות.</p>
+            <p>היא גם אמרה שתפרסם בקרוב לוח זמנים נוקשה יותר להוצאה משימוש של אלגוריתמים פגיעים לקוונטים. <strong>תאריכים חדשים עדיין לא פורסמו</strong> — אין כאן יעד חדש במקום 2030 או 2035.</p>
+            <p class="news-source"><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener noreferrer">מקור: NIST, 3 בדצמבר 2026</a></p>
+          </article>
+          <article class="card">
+            <p class="news-date">3 בדצמבר 2026</p>
+            <h3>Chrome ופיירפוקס מאיצים — בזהירות לגבי <span class="ltr nowrap">P-256</span></h3>
+            <p>Chrome הודיע שב־15 במרץ 2027 הוא <strong>מתכוון להפסיק לבטוח במפתחות של רשויות תעודות (CA)</strong> שעדיין משתמשות בעקום <span class="ltr nowrap">ECDSA P-256</span>. רשות תעודות היא הגוף שחותם שהאתר הוא באמת הבנק, ולא מתחזה. אתרים שהתעודה שלהם נשענת על מפתח CA כזה יצטרכו תעודה חדשה. זה לא איסור גורף על כל <span class="ltr nowrap">P-256</span> באינטרנט — זה על המפתחות של הרשויות שחותמות על אתרים. Chrome גם מעודד בתוקף להשתמש בהכלאת מפתחות <span class="ltr nowrap">ML-KEM</span> (<span class="ltr nowrap">X25519MLKEM768</span>).</p>
+            <p>Mozilla הודיעה שהיא מאיצה את הפריסה הפוסט־קוונטית. פיירפוקס תומך בהצפנת TLS פוסט־קוונטית מאז אוקטובר 2024, ו־52% מהחיבורים שפיירפוקס מתחיל כבר מוגנים כך. היא תמשיך להעדיף <span class="ltr nowrap">X25519MLKEM768</span> איפה שאפשר.</p>
+            <p class="news-source"><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" rel="noopener noreferrer">מקור: Chrome</a> <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" rel="noopener noreferrer">מקור: Mozilla</a></p>
+          </article>
+          <article class="card">
+            <p class="news-date">2 בדצמבר 2026 · ממשל ארה״ב</p>
+            <h3>אין איום מיידי ונרחב — אבל הזמן לעבור</h3>
+            <p>CISA, NSA ומשרד מנהל הסייבר הלאומי (ONCD) פרסמו הצהרה משותפת: ההתקדמות האחרונה בבינה מלאכותית אינה מציגה איום מיידי ונרחב על ההצפנה שבשימוש היום. ובכל זאת, תעשייה וממשל צריכים לשדרג במהירות, כולל מעבר להצפנה פוסט־קוונטית.</p>
+            <p>באותו יום NSA פנתה בנפרד לבעלים, למפעילים ולספקים של מערכות ביטחון לאומי: להאיץ מיד את המעבר ל־PQC, למפות איפה המערכות תלויות בהצפנה, וליישם את <span class="ltr nowrap">CNSA 2.0</span> — חבילת המנעולים שמערכות הביטחון הלאומי בארה״ב אמורות לעבור אליה, כולל PQC.</p>
+            <p class="news-source"><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" rel="noopener noreferrer">מקור: CISA / NSA / ONCD</a> <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener noreferrer">מקור: NSA, מערכות ביטחון</a></p>
           </article>
           <article class="card">
             <p class="news-date">2 בדצמבר 2026</p>
             <h3>שמונה חברות אומרות: תתחילו עכשיו</h3>
             <p>למה למהר אם ההתקפה לא מעשית? יש כלל ישן בקריפטוגרפיה: התקפות רק משתפרות, אף פעם לא נחלשות. האלגוריתם הגלקטי של היום הוא נקודת הפתיחה של מחר.</p>
             <p>ויש שעון חדש. זה לא יצא מעשור של שחיקה אקדמית איטית. זה יצא ממעבדת בינה מלאכותית. אם בינה מלאכותית מאיצה את מציאת החולשות, השאלה היא לא רק «מתי יגיע המחשב הקוונטי», אלא גם «כמה מהר נגלה בעיות שלא ראינו».</p>
+          </article>
+          <article class="card">
+            <p class="news-date">1 בדצמבר 2026</p>
+            <h3>בריטניה: המחקר אינו איום מעשי — לוח הזמנים נשאר</h3>
+            <p>המרכז הלאומי לאבטחת סייבר בבריטניה (NCSC) פרסם הצהרה. סמנכ״ל הטכנולוגיה, <span class="ltr">Ollie Whitehouse</span>, אמר ש־Anthropic פרסמה עבודה תיאורטית, כולל התקדמות תיאורטית בבעיה שעומדת מאחורי תקני PQC. זו תיאוריה חשובה, אבל היא לא איום על <span class="ltr nowrap">ML-KEM</span> ו־<span class="ltr nowrap">ML-DSA</span> שכבר רצים בעולם: המשאבים להתקפה מעשית עצומים, ורחוקים מכל מחשב עתידי ריאלי.</p>
+            <p>הייעוץ לארגונים לא השתנה: להמשיך במעבר לפי לוח הזמנים הקיים, עם דגש על 2031 למערכות בעדיפות גבוהה. הלוח המלא — מהנחיית 20 במרץ 2025, לא הודעה חדשה מדצמבר — הוא: מיפוי ותוכניות עד 2028, המעברים בעדיפות הגבוהה ביותר עד 2031, וסיום המעבר עד 2035. גמישות קריפטוגרפית צריכה להיות חלק מהמעבר.</p>
+            <p class="news-source"><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" rel="noopener noreferrer">מקור: NCSC, 1 בדצמבר 2026</a></p>
+          </article>
+          <article class="card">
+            <p class="news-date">30 בנובמבר 2026</p>
+            <h3>סדק אמיתי בתיאוריה — לא פריצה בדפדפן</h3>
+            <p>Anthropic פרסמה אלגוריתם קוונטי חדש נגד בעיות הסריג המובְנה שמתחת ל־<span class="ltr nowrap">ML-KEM</span> ול־<span class="ltr nowrap">ML-DSA</span>. הוא מראה שהמבנה שעזר להקטין מפתחות אינו תמים כמו שקיוו.</p>
+            <p>אף אחד לא יכול להשתמש בזה כדי לקרוא תעבורה, היום או עם מכונה שאפשר לראות באופק. <span class="ltr nowrap">ML-KEM</span> בדפדפן לא הפסיק לעבוד. הוא עדיין הרבה יותר טוב מ־RSA מול תוקף קוונטי.</p>
           </article>
           <article class="card">
             <p class="news-date">27 באוקטובר 2026</p>
@@ -652,7 +705,7 @@
 
         <div class="callout note">
           <div class="label">המסקנה</div>
-          <p>זה לא אומר «תפסיקו להשתמש ב־<span class="ltr nowrap">ML-KEM</span>». לעזוב את RSA ואת העקומים עדיין דחוף, ו־<span class="ltr nowrap">ML-KEM</span> עדיין ברירת המחדל הנכונה. זה אומר: להתחיל עכשיו, להשתמש בהכלאה, ולוודא שאפשר להחליף אלגוריתם מהר אם התמונה תשתנה שוב. <span class="ltr nowrap">ML-KEM, ML-DSA</span> וגם FN-DSA (כשיפורסם) כולם על סריגים מובְנים. <span class="ltr nowrap">SLH-DSA</span> (גיבוב) ו־HQC (קודים) לא. חדשות כאלה מחזקות את הצורך באפשרויות בלי סריגים, במיוחד לחתימות שחיות שנים — כמו תוכנת מכשיר או תעודת שורש.</p>
+          <p>זה לא אומר «תפסיקו להשתמש ב־<span class="ltr nowrap">ML-KEM</span>». לעזוב את RSA ואת העקומים עדיין דחוף, ו־<span class="ltr nowrap">ML-KEM</span> עדיין ברירת המחדל הנכונה. השבוע NIST, ארה״ב ובריטניה אמרו את אותו דבר, במילים שלהם: התקנים מחזיקים, המעבר צריך להיות מהיר יותר, ואפשר להחליף אלגוריתם אם התמונה תשתנה. <span class="ltr nowrap">ML-KEM, ML-DSA</span> וגם FN-DSA (כשיפורסם) כולם על סריגים מובְנים. <span class="ltr nowrap">SLH-DSA</span> (גיבוב) ו־HQC (קודים) לא. חדשות כאלה מחזקות את הצורך באפשרויות בלי סריגים, במיוחד לחתימות שחיות שנים — כמו תוכנת מכשיר או תעודת שורש.</p>
         </div>
       </div>
     </section>
@@ -721,6 +774,8 @@
           <div class="term"><dt><span class="ltr nowrap">FN-DSA</span></dt><dd>חתימת סריג קומפקטית, לשעבר Falcon. NIST בחרה בה וכותבת תקן שמתוכנן כ־<span class="ltr nowrap">FIPS 206</span>. נכון לסוף 2026 התקן עדיין לא פורסם.</dd></div>
           <div class="term"><dt>HQC</dt><dd>KEM מבוסס קודים שנבחר ב־11 במרץ 2025 כגיבוי לא־סריגי ל־<span class="ltr nowrap">ML-KEM</span>. התקן עדיין בכתיבה.</dd></div>
           <div class="term"><dt>הכלאה (hybrid)</dt><dd>להריץ אלגוריתם קלאסי ופוסט־קוונטי יחד, כך שהתוקף חייב לשבור את שניהם. דוגמה: <span class="ltr nowrap">X25519MLKEM768</span>.</dd></div>
+          <div class="term"><dt>רשות תעודות (CA)</dt><dd>גוף שחותם שהאתר הוא באמת מי שהוא טוען שהוא. Chrome הודיע שב־15 במרץ 2027 הוא מתכוון להפסיק לבטוח במפתחות CA שעדיין על <span class="ltr nowrap">ECDSA P-256</span>.</dd></div>
+          <div class="term"><dt><span class="ltr nowrap">CNSA 2.0</span></dt><dd>חבילת המנעולים שמערכות הביטחון הלאומי בארה״ב אמורות לעבור אליה, כולל PQC. NSA ביקשה ב־2 בדצמבר 2026 ליישם אותה מיד.</dd></div>
           <div class="term"><dt>גמישות קריפטוגרפית</dt><dd>לבנות מערכות כך שאפשר להחליף אלגוריתם מהר, בלי לכתוב מחדש ובלי חומרה חדשה.</dd></div>
           <div class="term"><dt>אלגוריתם גלקטי</dt><dd>מהיר בתיאוריה, אבל רק על קלטים כל כך גדולים שלעולם לא מעשי להריץ.</dd></div>
           <div class="term"><dt>FIPS</dt><dd>תקנים פדרליים אמריקאיים שמפרסמת NIST. שם גרים האלגוריתמים הרשמיים של PQC.</dd></div>
@@ -764,7 +819,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p><strong>קרדיט למקור.</strong> הרעיונות בעמוד הזה נכתבו מחדש בעברית, במילים שלנו, בהשראת המדריך החופשי <a href="https://pqc101.com" rel="noopener noreferrer">pqc101.com</a> (עודכן ב־3 בדצמבר 2026, ד״ר Cintas). זה אינו תרגום מילה במילה. עובדות התקן והתאריכים נבדקו גם מול NIST, CISA ומקורות ראשוניים של החדשות.</p>
+      <p><strong>קרדיט למקור.</strong> הרעיונות בעמוד הזה נכתבו מחדש בעברית, במילים שלנו, בהשראת המדריך החופשי <a href="https://pqc101.com" rel="noopener noreferrer">pqc101.com</a> (עודכן ב־3 בדצמבר 2026, ד״ר Cintas). זה אינו תרגום מילה במילה. עובדות התקן והתאריכים נבדקו מול NIST, CISA, NSA, NCSC, Chrome ו־Mozilla, ומול מקורות ראשוניים של החדשות.</p>
       <p class="tiny">האתר מיועד ללמידה בתיכון, לא לייעוץ אבטחה ולא לייעוץ פיננסי.</p>
       <p class="tiny">קישורים להמשך: <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" rel="noopener noreferrer">פרויקט PQC של NIST</a> · <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener noreferrer">NIST IR 8547</a> · <a href="https://www.cisa.gov/quantum" rel="noopener noreferrer">יוזמת CISA</a></p>
     </div>

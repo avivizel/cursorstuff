@@ -682,6 +682,14 @@ th { background: var(--ink); color: #fff; font-weight: 700; }
   color: var(--coral);
   font-size: 0.85rem;
 }
+.news-source {
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.news-source a {
+  margin-inline-end: 0.85rem;
+}
 
 /* Glossary */
 .glossary-tools {
